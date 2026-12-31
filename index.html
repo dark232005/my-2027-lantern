@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140929" />
+  <title>My 2027 Lantern ✨ — New Year Wish Experience</title>
+  <meta name="description" content="Create an animated New Year 2027 sky lantern surprise with wishes, promises, a personal note, fireworks, champagne toast, and 3 manifestation photos." />
+  <meta property="og:title" content="Someone sent you a 2027 New Year Lantern ✨" />
+  <meta property="og:description" content="Open to watch your personalized New Year wishes, promises, fireworks & memories." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe6a3'/%3E%3Cstop offset='1' stop-color='%23e88c3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%231d0e38'/%3E%3Crect x='17' y='12' width='30' height='38' rx='7' fill='url(%23g)'/%3E%3Cpath d='M32 37c-6-4.5-9-8-9-11.5a4.8 4.8 0 0 1 9-2.3 4.8 4.8 0 0 1 9 2.3C41 29 38 32.5 32 37z' fill='%23b65232'/%3E%3Cellipse cx='32' cy='50' rx='11' ry='3' fill='%23fff2c6'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-builder">
+  <!-- ===================== BUILDER VIEW ===================== -->
+  <div id="builder-view" class="builder-view" aria-label="Create your 2027 New Year surprise">
+    <div class="builder-bg-glow" aria-hidden="true"></div>
+
+    <header class="builder-header">
+      <button id="btn-builder-back" class="circle-btn circle-btn--light" type="button" aria-label="Go back">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div id="step-indicator" class="step-indicator">STEP 1 OF 4</div>
+
+      <button id="btn-builder-sound" class="circle-btn circle-btn--light sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="true">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Subtle progress bar -->
+    <div class="builder-progress" aria-hidden="true">
+      <div id="builder-progress-fill" class="builder-progress-fill" style="width: 25%"></div>
+    </div>
+
+    <main class="builder-main">
+      <section class="builder-card">
+        <!-- STEP 1 -->
+        <div id="step-1" class="step-panel is-active" data-step="1">
+          <h1 class="builder-title">Who’s your 2027?</h1>
+          <p class="builder-subtitle">Their name lights the first lantern.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="input-recipient">
+              <span class="field-emoji" aria-hidden="true">🏮</span> Their first name
+            </label>
+            <input
+              id="input-recipient"
+              class="text-input"
+              type="text"
+              maxlength="28"
+              autocomplete="off"
+              placeholder="First name is enough..."
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-sender">
+              <span class="field-emoji" aria-hidden="true">💛</span> From you
+            </label>
+            <input
+              id="input-sender"
+              class="text-input"
+              type="text"
+              maxlength="28"
+              autocomplete="off"
+              placeholder="First name is fine..."
+            />
+          </div>
+
+          <!-- Optional tone selector for extra versatility -->
+          <div class="vibe-selector" role="group" aria-label="Choose tone">
+            <button type="button" class="vibe-chip is-selected" data-vibe="romantic">💞 Partner</button>
+            <button type="button" class="vibe-chip" data-vibe="friend">✨ Bestie</button>
+            <button type="button" class="vibe-chip" data-vibe="family">🏡 Family</button>
+          </div>
+
+          <button id="btn-step-1-next" class="primary-pill-btn is-disabled" type="button" disabled>
+            Continue <span class="btn-arrow">→</span>
+          </button>
+
+          <button id="btn-quick-demo" class="text-link-btn" type="button">
+            Just want to preview? Try with sample story ✨
+          </button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step-2" class="step-panel" data-step="2">
+          <h1 class="builder-title">What do you wish for <span id="wish-name-target">them</span>?</h1>
+          <p class="builder-subtitle">We picked three. Tap a line to change it.</p>
+
+          <div id="wishes-accordion" class="accordion-list"></div>
+
+          <button id="btn-step-2-next" class="primary-pill-btn" type="button">
+            Choose your promises <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step-3" class="step-panel" data-step="3">
+          <h1 class="builder-title">What do you promise <span id="promise-name-target">them</span>?</h1>
+          <p class="builder-subtitle">We picked three. Tap a line to change it.</p>
+
+          <div id="promises-accordion" class="accordion-list"></div>
+
+          <!-- Optional personal note tweak -->
+          <div class="note-customize">
+            <button id="btn-toggle-note" class="note-customize-toggle" type="button" aria-expanded="false">
+              <span>✍️ Personalize your letter note</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </button>
+            <div id="note-customize-body" class="note-customize-body" hidden>
+              <textarea id="input-custom-note" class="note-textarea" rows="5" maxlength="320" placeholder="Write your own heartfelt New Year note..."></textarea>
+              <div class="note-meta">
+                <span id="note-char-count">0/320</span>
+                <button id="btn-reset-note" class="mini-link-btn" type="button">Reset default</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-step-3-next" class="primary-pill-btn" type="button">
+            Add your photos <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- STEP 4 -->
+        <div id="step-4" class="step-panel" data-step="4">
+          <h1 class="builder-title">What are you manifesting together?</h1>
+          <p class="builder-subtitle">Add 3 moments you want more of in 2027. Each one opens from a lantern.</p>
+
+          <div id="photo-grid" class="photo-grid">
+            <!-- Populated by JS -->
+          </div>
+          <input id="photo-file-input" type="file" accept="image/*" multiple hidden />
+
+          <div id="photo-counter" class="photo-counter">0/3 added</div>
+
+          <div class="photo-helper-row">
+            <button id="btn-fill-samples" class="mini-pill-btn" type="button">
+              ✨ Use dreamy sample photos
+            </button>
+          </div>
+
+          <button id="btn-step-4-next" class="primary-pill-btn" type="button">
+            Continue
+          </button>
+          <p class="step4-hint">Tip: Photos stay right inside your private share link — zero account needed.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== EXPERIENCE VIEW ===================== -->
+  <div id="experience-view" class="experience-view" hidden aria-label="Animated New Year 2027 surprise">
+    <!-- Subtle outer ambient background glow -->
+    <div class="exp-outer-glow" aria-hidden="true"></div>
+
+    <!-- Floating controls for preview mode -->
+    <div class="exp-topbar">
+      <button id="btn-exp-back" class="circle-btn circle-btn--dark" type="button" aria-label="Edit surprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div class="exp-topbar-right">
+        <button id="btn-exp-fullscreen" class="circle-btn circle-btn--dark" type="button" aria-label="Toggle fullscreen">
+          <svg class="icon-expand" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg class="icon-compress" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+
+        <button id="btn-exp-sound" class="circle-btn circle-btn--dark sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="true">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Phone-frame showcase wrapper -->
+    <div class="stage-wrapper">
+      <div id="stage" class="stage" role="region" aria-label="New Year 2027 animated story">
+        <!-- High-DPI Canvas VFX layer -->
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- Background floating lanterns layer -->
+        <div id="bg-lanterns" class="bg-lanterns" aria-hidden="true"></div>
+
+        <!-- Subtle story progress segments at top -->
+        <div id="story-progress" class="story-progress" aria-label="Story progress">
+          <!-- 8 segments created by JS -->
+        </div>
+
+        <!-- Tap hint when user can tap to spawn fireworks -->
+        <div id="firework-hint" class="firework-hint" hidden>Tap the sky for fireworks ✨</div>
+
+        <!-- ================= SCENE 1: OPENING ================= -->
+        <div class="scene scene-opening" data-scene="0">
+          <div class="scene-opening-content">
+            <div class="opening-from" id="s1-from">FROM YOU</div>
+            <h2 class="opening-headline">
+              <span>Happy</span>
+              <span>New Year,</span>
+            </h2>
+            <div class="opening-name" id="s1-name">Friend</div>
+            <p class="opening-body" id="s1-body">
+              I wanted to be the first to wish you this year, because my 2027 starts with you.
+            </p>
+          </div>
+          <div class="scene-cta-wrap" id="s1-cta-wrap">
+            <button type="button" class="gold-pill-btn gold-pill-btn--glass" data-action="next">
+              <span>See how I’m wishing you</span>
+              <span class="pill-arrow-circle">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SCENE 2: HEART LANTERN ================= -->
+        <div class="scene scene-lantern" data-scene="1">
+          <h2 class="lantern-title" id="s2-title">I wrote you something</h2>
+          <div class="hero-lantern-wrap" id="s2-lantern-wrap">
+            <div class="hero-lantern-glow"></div>
+            <div id="s2-lantern-svg" class="hero-lantern-svg"></div>
+          </div>
+          <div class="lantern-caption" id="s2-caption">Watch where it goes ✨</div>
+        </div>
+
+        <!-- ================= SCENE 3: NOTE FOR YOU ================= -->
+        <div class="scene scene-note" data-scene="2">
+          <div class="note-content">
+            <h2 class="note-heading" id="s3-heading">A note for you</h2>
+            <div class="note-typed" id="s3-typed"></div>
+            <div class="note-signature" id="s3-signature">— sender</div>
+            <p class="note-ps" id="s3-ps">P.S. I sent three more wishes up with it, just for you.</p>
+          </div>
+          <div class="scene-cta-wrap" id="s3-cta-wrap">
+            <button type="button" class="gold-pill-btn" data-action="next">
+              <span>Read my wishes</span>
+              <span class="pill-arrow-circle">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SCENE 4: WISH ROCKETS ================= -->
+        <div class="scene scene-rockets" data-scene="3">
+          <div class="wishes-display" id="s4-wishes">
+            <div class="wish-line" id="s4-wish-0"></div>
+            <div class="wish-line" id="s4-wish-1"></div>
+            <div class="wish-line" id="s4-wish-2"></div>
+          </div>
+
+          <div class="rockets-stage" id="s4-rockets-stage">
+            <div class="rocket-slot rocket-left" id="rocket-0"></div>
+            <div class="rocket-slot rocket-center" id="rocket-1"></div>
+            <div class="rocket-slot rocket-right" id="rocket-2"></div>
+            <div class="rockets-bow" id="rockets-bow"></div>
+          </div>
+
+          <div class="scene-cta-wrap" id="s4-cta-wrap">
+            <button type="button" class="gold-pill-btn" data-action="next">
+              <span>My promises to you</span>
+              <span class="pill-arrow-circle">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SCENE 5: PROMISES ================= -->
+        <div class="scene scene-promises" data-scene="4">
+          <div class="promises-heading">
+            <div class="promises-title-top">What I promise you</div>
+            <div class="promises-title-sub">in 2027</div>
+          </div>
+
+          <div class="popper-wrap" id="s5-popper-wrap"></div>
+
+          <div class="promise-card-wrap" id="s5-card-wrap">
+            <div class="promise-card" id="s5-card" title="Tap to see next promise">
+              <div class="promise-card-heart" aria-hidden="true">💛</div>
+              <div class="promise-card-text" id="s5-card-text">Choosing you, every day</div>
+              <div class="promise-dots" id="s5-dots">
+                <button type="button" class="promise-dot is-active" data-idx="0" aria-label="Promise 1"></button>
+                <button type="button" class="promise-dot" data-idx="1" aria-label="Promise 2"></button>
+                <button type="button" class="promise-dot" data-idx="2" aria-label="Promise 3"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-cta-wrap" id="s5-cta-wrap">
+            <button type="button" class="gold-pill-btn" data-action="next">
+              <span>A toast to 2027</span>
+              <span class="pill-arrow-circle">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SCENE 6: CHAMPAGNE TOAST ================= -->
+        <div class="scene scene-toast" data-scene="5">
+          <div class="toast-glasses-stage" id="s6-glasses">
+            <div class="champagne-flash" id="s6-flash"></div>
+            <div class="flute-wrap flute-left" id="s6-flute-left"></div>
+            <div class="flute-wrap flute-right" id="s6-flute-right"></div>
+          </div>
+
+          <div class="toast-copy" id="s6-copy">
+            <h2 class="toast-headline">My first toast of 2027</h2>
+            <div class="toast-name" id="s6-name">is to you, Friend.</div>
+            <p class="toast-sub" id="s6-sub">
+              And to every dream<br />I have for us in 2027.
+            </p>
+          </div>
+
+          <div class="scene-cta-wrap" id="s6-cta-wrap">
+            <button type="button" class="gold-pill-btn" data-action="next">
+              <span>What I’m manifesting</span>
+              <span class="pill-arrow-circle">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SCENE 7: MANIFESTING PHOTOS ================= -->
+        <div class="scene scene-manifest" data-scene="6">
+          <div class="manifest-heading">
+            <div class="manifest-eyebrow">WHAT I’M MANIFESTING</div>
+            <h2 class="manifest-title">More of these, <em>in 2027</em></h2>
+          </div>
+
+          <div class="manifest-lantern-wrap" id="s7-lantern-wrap">
+            <div class="manifest-lantern-svg" id="s7-lantern-svg"></div>
+            <div class="manifest-charm-line" id="s7-charm-line"></div>
+            <div class="manifest-charm-heart" id="s7-charm-heart"></div>
+          </div>
+
+          <div class="polaroid-deck" id="s7-polaroid-deck">
+            <!-- Polaroids created dynamically -->
+          </div>
+
+          <div class="polaroid-featured" id="s7-featured" hidden>
+            <div class="polaroid-featured-frame">
+              <img id="s7-featured-img" alt="Manifestation memory" />
+              <div class="polaroid-featured-caption" id="s7-featured-caption"></div>
+            </div>
+          </div>
+
+          <div class="scene-cta-wrap" id="s7-cta-wrap">
+            <button type="button" class="gold-pill-btn" data-action="next">
+              <span>One last thing</span>
+              <span class="pill-arrow-circle">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SCENE 8: GRAND FINALE ================= -->
+        <div class="scene scene-finale" data-scene="7">
+          <div class="finale-nebula"></div>
+          <div class="finale-content">
+            <div class="finale-prelude" id="s8-prelude">
+              <div class="finale-prelude-line" id="s8-line-0">Every wish,</div>
+              <div class="finale-prelude-line" id="s8-line-1">every promise,</div>
+              <div class="finale-prelude-line" id="s8-line-2">every dream,</div>
+              <div class="finale-prelude-line" id="s8-line-3">every moment...</div>
+            </div>
+
+            <div class="finale-leadback" id="s8-leadback">...and they all lead back to you.</div>
+
+            <div class="finale-main" id="s8-main">
+              <h2 class="finale-hero-white">You are my 2027.</h2>
+              <div class="finale-hero-gold" id="s8-gold-line">You are my love.</div>
+            </div>
+
+            <p class="finale-closing" id="s8-closing">
+              Walking into 2027 by your side<br />is the best thing on my list.
+            </p>
+            <div class="finale-signature" id="s8-signature">— sender</div>
+
+            <div class="finale-actions" id="s8-actions">
+              <button id="btn-finale-replay" type="button" class="finale-chip-btn">↻ Replay</button>
+              <button id="btn-finale-card" type="button" class="finale-chip-btn finale-chip-btn--gold">↓ Save Card</button>
+              <button id="btn-finale-share" type="button" class="finale-chip-btn">↗ Share</button>
+              <button id="btn-finale-create" type="button" class="finale-chip-btn">✦ Make your own</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center / Bottom Play-Pause button matching screenshot -->
+        <button id="btn-play-pause" class="stage-play-btn" type="button" aria-label="Play story">
+          <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <polygon points="8 5 19 12 8 19 8 5"></polygon>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="8" y1="6" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Polaroid Zoom Lightbox (inside stage) -->
+        <div id="polaroid-lightbox" class="polaroid-lightbox" hidden>
+          <div class="polaroid-lightbox-frame">
+            <img id="lightbox-img" alt="Memory closeup" />
+            <div id="lightbox-label" class="polaroid-lightbox-label"></div>
+          </div>
+          <div class="lightbox-hint">Tap anywhere to close</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean FREE bottom bar (replaces paywall from reference!) -->
+    <div id="preview-action-bar" class="preview-action-bar">
+      <div class="preview-ready-strip">
+        <span class="ready-dot">✨</span>
+        <span id="preview-ready-text">YOUR 2027 NEW YEAR SURPRISE IS READY</span>
+      </div>
+      <div class="preview-bar-inner">
+        <div class="preview-free-row">
+          <span class="free-badge">100% FREE</span>
+          <span class="free-sub">No watermarks · Shareable private link · Works forever</span>
+        </div>
+        <div class="preview-buttons-row">
+          <button id="btn-open-share" class="primary-pill-btn primary-pill-btn--share" type="button">
+            🏮 Get your shareable link →
+          </button>
+          <button id="btn-save-keepsake" class="secondary-pill-btn" type="button" title="Download 1080x1920 story image">
+            ↓ Story Card
+          </button>
+        </div>
+        <div class="preview-meta-row">
+          <span>🔒 Stored right in the link</span>
+          <span>·</span>
+          <span>⚡ Instant playback</span>
+          <span>·</span>
+          <button id="btn-bar-edit" type="button" class="inline-meta-btn">✎ Edit wishes & photos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SHARE MODAL ===================== -->
+  <div id="share-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-card">
+      <button id="btn-close-share" class="modal-close" type="button" aria-label="Close modal">×</button>
+      <div class="modal-icon">🏮</div>
+      <h2 id="share-modal-title" class="modal-title">Share your 2027 lantern</h2>
+      <p class="modal-subtitle">Anyone who opens this link will watch the full animated surprise immediately.</p>
+
+      <div class="share-mode-tabs" role="tablist">
+        <button id="tab-share-full" type="button" class="share-tab is-active" data-mode="full">With 3 Photos</button>
+        <button id="tab-share-lite" type="button" class="share-tab" data-mode="lite">Short Text Link</button>
+      </div>
+
+      <div class="share-link-box">
+        <input id="share-link-input" type="text" readonly aria-label="Shareable link" />
+        <button id="btn-copy-link" type="button" class="copy-btn">Copy</button>
+      </div>
+      <div id="share-link-status" class="share-link-status"></div>
+
+      <div class="share-quick-actions">
+        <button id="btn-share-whatsapp" type="button" class="share-social-btn share-social-btn--wa">WhatsApp</button>
+        <button id="btn-share-native" type="button" class="share-social-btn">Share…</button>
+        <button id="btn-share-preview" type="button" class="share-social-btn">Open as Recipient</button>
+      </div>
+
+      <button id="btn-modal-keepsake" type="button" class="secondary-pill-btn modal-keepsake-btn">
+        ↓ Download 2027 Keepsake Image (PNG)
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
