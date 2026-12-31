@@ -27,8 +27,10 @@ const state = {
   promises: [],
   customNote: '',
   photos: [], // array of up to 3 data URLs
-  shareMode: 'full',
+  shareMode: 'short',
   currentShareUrl: '',
+  isGeneratingLink: false,
+  shareReqId: 0,
   isRecipientMode: false,
   targetPhotoSlot: null,
 };
@@ -302,33 +304,78 @@ function showExperience({ recipientMode = false, autoPlay = false } = {}) {
 /* ==================== SHARE MODAL ==================== */
 async function updateShareLink(mode = state.shareMode) {
   state.shareMode = mode;
+  const reqId = ++state.shareReqId;
+  state.isGeneratingLink = true;
+  state.currentShareUrl = '';
+
   document.querySelectorAll('.share-tab').forEach((t) => {
     t.classList.toggle('is-active', t.dataset.mode === mode);
   });
 
   const input = document.getElementById('share-link-input');
   const status = document.getElementById('share-link-status');
-  input.value = 'Generating link…';
-  status.textContent = '';
+  const copyBtn = document.getElementById('btn-copy-link');
+  copyBtn.disabled = true;
+  input.value = mode === 'short' ? 'Encrypting & creating short link…' : 'Building offline hash link…';
+  status.textContent = mode === 'short' && state.photos.length > 0
+    ? `Packing ${state.photos.length} photo(s) with AES-GCM encryption…`
+    : '';
 
-  const includePhotos = mode === 'full' && state.photos.length > 0;
-  const { url, byteLen, hasPhotos } = await buildShareUrl(state, includePhotos);
-  state.currentShareUrl = url;
-  input.value = url;
+  const res = await buildShareUrl(state, mode);
+  if (reqId !== state.shareReqId) return; // stale request
 
-  const kb = (byteLen / 1024).toFixed(1);
-  if (hasPhotos) {
-    status.textContent = `Includes ${state.photos.length} photo(s) right in the link (${kb} KB). Ready to send!`;
-  } else if (mode === 'full' && state.photos.length === 0) {
-    status.textContent = `Text-only link (${kb} KB). Add photos in Step 4 to include them!`;
+  state.isGeneratingLink = false;
+  state.currentShareUrl = res.url;
+  input.value = res.url;
+  copyBtn.disabled = false;
+
+  const kb = (res.byteLen / 1024).toFixed(1);
+  if (res.isShort) {
+    status.textContent = res.hasPhotos
+      ? `✅ Short link ready (${res.url.length} chars) with all ${res.photoCount} photo(s) encrypted inside (${kb} KB)!`
+      : `✅ Short encrypted link ready (${res.url.length} chars) — ideal for WhatsApp & Instagram!`;
+  } else if (res.fallback) {
+    status.textContent = `⚠ Short link service unreachable — using offline link (${kb} KB, ${res.photoCount} photo(s)).`;
   } else {
-    status.textContent = `Super short link (${kb} KB) — ideal for WhatsApp, Instagram DM & SMS.`;
+    status.textContent = res.hasPhotos
+      ? `Offline self-contained link (${kb} KB, ${res.photoCount} photo(s)). Best sent as direct copy/paste.`
+      : `Short offline link (${kb} KB) — text only.`;
   }
 }
 
 function openShareModal() {
   document.getElementById('share-modal').hidden = false;
-  updateShareLink(state.photos.length > 0 ? 'full' : 'lite');
+  updateShareLink('short');
+}
+
+async function openIncomingHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#s=') && !hash.startsWith('#w=')) return false;
+
+  const overlay = document.getElementById('loading-overlay');
+  if (hash.startsWith('#s=')) {
+    overlay.hidden = false;
+    document.getElementById('loading-text').textContent = 'Opening your 2027 lantern…';
+  }
+  const incoming = await readSharedFromHash();
+  overlay.hidden = true;
+
+  if (!incoming) return false;
+  if (incoming.error) {
+    showToast(incoming.error, 4200);
+    return false;
+  }
+
+  document.getElementById('share-modal').hidden = true;
+  state.recipient = incoming.recipient;
+  state.sender = incoming.sender;
+  applyVibeDefaults(incoming.vibe, true);
+  if (incoming.wishes) state.wishes = incoming.wishes;
+  if (incoming.promises) state.promises = incoming.promises;
+  state.customNote = incoming.customNote || '';
+  state.photos = incoming.photos || [];
+  showExperience({ recipientMode: true, autoPlay: false });
+  return true;
 }
 
 /* ==================== INIT ==================== */
@@ -359,20 +406,9 @@ async function init() {
     },
   });
 
-  // React to in-page hash changes too (e.g. pasting a #w= link into the same tab)
-  window.addEventListener('hashchange', async () => {
-    const incoming = await readSharedFromHash();
-    if (incoming) {
-      document.getElementById('share-modal').hidden = true;
-      state.recipient = incoming.recipient;
-      state.sender = incoming.sender;
-      applyVibeDefaults(incoming.vibe, true);
-      if (incoming.wishes) state.wishes = incoming.wishes;
-      if (incoming.promises) state.promises = incoming.promises;
-      state.customNote = incoming.customNote || '';
-      state.photos = incoming.photos || [];
-      showExperience({ recipientMode: true, autoPlay: false });
-    }
+  // React to in-page hash changes too (e.g. pasting a #s= or #w= link into the same tab)
+  window.addEventListener('hashchange', () => {
+    openIncomingHash();
   });
 
   // Restore sound buttons
@@ -384,19 +420,9 @@ async function init() {
     });
   });
 
-  // Check if opened via a shared #w=... link!
-  const shared = await readSharedFromHash();
-  if (shared) {
-    state.recipient = shared.recipient;
-    state.sender = shared.sender;
-    applyVibeDefaults(shared.vibe, true);
-    if (shared.wishes) state.wishes = shared.wishes;
-    if (shared.promises) state.promises = shared.promises;
-    state.customNote = shared.customNote || '';
-    state.photos = shared.photos || [];
-    showExperience({ recipientMode: true, autoPlay: false });
-    return;
-  }
+  // Check if opened via a shared #s=... or #w=... link!
+  const openedShared = await openIncomingHash();
+  if (openedShared) return;
 
   // Otherwise load saved draft if any
   const draft = loadDraft();
@@ -495,14 +521,14 @@ async function init() {
     showToast('Adding photo(s)…');
     for (let i = 0; i < files.length; i++) {
       try {
-        const dataUrl = await compressImageFile(files[i], 360, 0.68);
+        const dataUrl = await compressImageFile(files[i], 480, 0.78);
         if (files.length === 1 && state.targetPhotoSlot !== null && state.targetPhotoSlot < state.photos.length) {
           state.photos[state.targetPhotoSlot] = dataUrl;
         } else if (state.photos.length < 3) {
           state.photos.push(dataUrl);
         }
       } catch {
-        showToast('Could not load one of those images.');
+        showToast('Could not load one of those images (try JPG/PNG).');
       }
     }
     state.photos = state.photos.slice(0, 3);
@@ -550,24 +576,36 @@ async function init() {
   });
 
   document.getElementById('btn-copy-link').addEventListener('click', async () => {
+    if (state.isGeneratingLink || !state.currentShareUrl) {
+      showToast('Please wait a moment, still creating your link…');
+      return;
+    }
     const url = state.currentShareUrl;
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Shareable link copied! 🏮');
+      showToast('Short shareable link copied! 🏮');
     } catch {
       const inp = document.getElementById('share-link-input');
       inp.select();
       document.execCommand('copy');
-      showToast('Shareable link copied! 🏮');
+      showToast('Short shareable link copied! 🏮');
     }
   });
 
   document.getElementById('btn-share-whatsapp').addEventListener('click', () => {
+    if (state.isGeneratingLink || !state.currentShareUrl) {
+      showToast('Still preparing your link…');
+      return;
+    }
     const text = `Hey ${state.recipient || ''}! I made you a little New Year 2027 sky lantern surprise ✨ Open it here:\n${state.currentShareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 
   document.getElementById('btn-share-native').addEventListener('click', async () => {
+    if (state.isGeneratingLink || !state.currentShareUrl) {
+      showToast('Still preparing your link…');
+      return;
+    }
     if (navigator.share) {
       try {
         await navigator.share({
@@ -582,6 +620,10 @@ async function init() {
   });
 
   document.getElementById('btn-share-preview').addEventListener('click', () => {
+    if (state.isGeneratingLink || !state.currentShareUrl) {
+      showToast('Still preparing your link…');
+      return;
+    }
     document.getElementById('share-modal').hidden = true;
     window.open(state.currentShareUrl, '_blank', 'noopener');
   });

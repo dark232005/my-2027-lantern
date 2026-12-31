@@ -165,6 +165,9 @@
           <p class="step4-hint">Tip: Photos stay right inside your private share link — zero account needed.</p>
         </div>
       </section>
+      <footer class="xevora-footer xevora-footer--light">
+        Crafted with ✨ by <a href="https://xevoradigital.online/" target="_blank" rel="noopener">Xevora Digital</a>
+      </footer>
     </main>
   </div>
 
@@ -413,6 +416,10 @@
               <button id="btn-finale-share" type="button" class="finale-chip-btn">↗ Share</button>
               <button id="btn-finale-create" type="button" class="finale-chip-btn">✦ Make your own</button>
             </div>
+
+            <div class="finale-credit" id="s8-credit">
+              Crafted with ✨ by <a href="https://xevoradigital.online/" target="_blank" rel="noopener">Xevora Digital</a>
+            </div>
           </div>
         </div>
 
@@ -458,11 +465,14 @@
           </button>
         </div>
         <div class="preview-meta-row">
-          <span>🔒 Stored right in the link</span>
+          <span>🔒 End-to-end encrypted</span>
           <span>·</span>
-          <span>⚡ Instant playback</span>
+          <span>⚡ Works on WhatsApp &amp; IG</span>
           <span>·</span>
-          <button id="btn-bar-edit" type="button" class="inline-meta-btn">✎ Edit wishes & photos</button>
+          <button id="btn-bar-edit" type="button" class="inline-meta-btn">✎ Edit</button>
+        </div>
+        <div class="preview-credit-row">
+          by <a href="https://xevoradigital.online/" target="_blank" rel="noopener">Xevora Digital</a>
         </div>
       </div>
     </div>
@@ -477,13 +487,13 @@
       <p class="modal-subtitle">Anyone who opens this link will watch the full animated surprise immediately.</p>
 
       <div class="share-mode-tabs" role="tablist">
-        <button id="tab-share-full" type="button" class="share-tab is-active" data-mode="full">With 3 Photos</button>
-        <button id="tab-share-lite" type="button" class="share-tab" data-mode="lite">Short Text Link</button>
+        <button id="tab-share-short" type="button" class="share-tab is-active" data-mode="short">Short Link (With Photos)</button>
+        <button id="tab-share-offline" type="button" class="share-tab" data-mode="offline">Offline Hash Link</button>
       </div>
 
       <div class="share-link-box">
         <input id="share-link-input" type="text" readonly aria-label="Shareable link" />
-        <button id="btn-copy-link" type="button" class="copy-btn">Copy</button>
+        <button id="btn-copy-link" type="button" class="copy-btn" disabled>Copy</button>
       </div>
       <div id="share-link-status" class="share-link-status"></div>
 
@@ -497,6 +507,12 @@
         ↓ Download 2027 Keepsake Image (PNG)
       </button>
     </div>
+  </div>
+
+  <!-- Loading overlay while opening an encrypted short lantern link -->
+  <div id="loading-overlay" class="loading-overlay" hidden aria-live="polite">
+    <div class="loading-lantern">🏮</div>
+    <div id="loading-text" class="loading-text">Lighting your lantern…</div>
   </div>
 
   <!-- Toast notification -->

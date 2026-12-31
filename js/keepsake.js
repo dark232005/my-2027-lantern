@@ -197,7 +197,11 @@ export async function downloadKeepsakeCard(data) {
 
   ctx.fillStyle = 'rgba(244, 213, 135, 0.9)';
   ctx.font = 'italic 500 42px Georgia, serif';
-  ctx.fillText(`— ${from}`, W / 2, 1836);
+  ctx.fillText(`— ${from}`, W / 2, 1824);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+  ctx.font = '600 22px system-ui, sans-serif';
+  ctx.fillText('Crafted by Xevora Digital · xevoradigital.online', W / 2, 1882);
 
   // Trigger download
   const link = document.createElement('a');

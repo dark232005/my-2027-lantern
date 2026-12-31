@@ -2338,6 +2338,113 @@ body.mode-recipient .story-progress,
   animation: stepFadeIn 0.25s ease;
 }
 
+/* Xevora Digital Credits */
+.xevora-footer {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-top: 18px;
+  letter-spacing: 0.02em;
+}
+
+.xevora-footer--light {
+  color: #8f7ba6;
+}
+
+.xevora-footer--light a {
+  color: #5b2890;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(91, 40, 144, 0.45);
+}
+
+.xevora-footer--light a:hover {
+  color: #3f1868;
+  border-bottom-style: solid;
+}
+
+.finale-credit {
+  margin-top: 18px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 240, 208, 0.56);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.finale-credit.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-credit a {
+  color: rgba(246, 215, 140, 0.88);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 215, 140, 0.35);
+}
+
+.finale-credit a:hover {
+  color: #ffe8a8;
+  border-bottom-color: #ffe8a8;
+}
+
+.preview-credit-row {
+  text-align: center;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #9e8cb2;
+}
+
+.preview-credit-row a {
+  color: #6a3ba1;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.preview-credit-row a:hover {
+  text-decoration: underline;
+}
+
+/* Loading overlay for encrypted short link */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: radial-gradient(circle at 50% 42%, #2c1550 0%, #0d061a 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #f8e4b2;
+}
+
+.loading-lantern {
+  font-size: 48px;
+  animation: lanternFloat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px rgba(255, 198, 108, 0.65));
+}
+
+.loading-text {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.copy-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Ensure finale has room above play button for credit */
+.scene-finale {
+  padding-bottom: 102px;
+}
+
 /* Responsive tweaks */
 @media (max-width: 440px) {
   .stage {

@@ -181,6 +181,7 @@ export class StoryPlayer {
     this.clearTimers();
     this.fx.clearDynamic();
     this.lightbox.hidden = true;
+    this.preloadPhotos(data.photos || []);
     this.populateCopy();
     this.buildPolaroidDeck();
     this.showSceneImmediate(0);
@@ -191,6 +192,19 @@ export class StoryPlayer {
       this.playBtn.classList.remove('is-playing');
       this.playBtn.setAttribute('aria-label', 'Play story');
     }
+  }
+
+  /** Preload & decode manifestation photos ahead of Scene 7 so Polaroids never flash blank */
+  preloadPhotos(photos) {
+    this.preloadedPhotos = [];
+    (photos || []).slice(0, 3).forEach((src) => {
+      if (!src) return;
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+      if (typeof im.decode === 'function') im.decode().catch(() => {});
+      this.preloadedPhotos.push(im);
+    });
   }
 
   populateCopy() {
@@ -337,6 +351,8 @@ export class StoryPlayer {
       document.getElementById('s8-closing').classList.remove('is-visible');
       document.getElementById('s8-signature').classList.remove('is-visible');
       document.getElementById('s8-actions').classList.remove('is-visible');
+      const credit = document.getElementById('s8-credit');
+      if (credit) credit.classList.remove('is-visible');
       this.fx.setConfettiRain(false);
     }
   }
@@ -631,12 +647,17 @@ export class StoryPlayer {
         this.fx.launchLanternSpark(0.5, 0.36);
         this.audio.playChime(587.33 + idx * 130, 0.065);
 
+        featImg.alt = PHOTO_CAPTIONS[idx] || `Moment ${idx + 1}`;
+        featImg.style.visibility = 'visible';
+        featImg.onerror = () => {
+          featImg.style.visibility = 'hidden';
+        };
         featImg.src = photos[idx];
         featCap.textContent = PHOTO_CAPTIONS[idx] || `Moment ${idx + 1}`;
         featured.hidden = false;
       });
 
-      this.after(delay + 1850, () => {
+      this.after(delay + 2050, () => {
         featured.hidden = true;
         if (minis[idx]) {
           minis[idx].classList.add('is-settled');
@@ -645,15 +666,15 @@ export class StoryPlayer {
       });
     };
 
-    revealPhoto(0, 900);
-    if (photos[1]) revealPhoto(1, 3100);
-    if (photos[2]) revealPhoto(2, 5300);
+    revealPhoto(0, 800);
+    if (photos[1]) revealPhoto(1, 3200);
+    if (photos[2]) revealPhoto(2, 5600);
 
-    const endDelay = 900 + photos.length * 2200 + 300;
+    const endDelay = 800 + photos.length * 2400 + 350;
     this.after(endDelay, () => {
       document.getElementById('s7-cta-wrap').classList.add('is-visible');
     });
-    this.after(endDelay + 4200, () => this.next());
+    this.after(endDelay + 4500, () => this.next());
   }
 
   /* ---- SCENE 8: Grand Finale ---- */
@@ -694,6 +715,8 @@ export class StoryPlayer {
     });
     this.after(6450, () => {
       document.getElementById('s8-actions').classList.add('is-visible');
+      const credit = document.getElementById('s8-credit');
+      if (credit) credit.classList.add('is-visible');
       this.fireworkHint.hidden = false;
     });
   }
